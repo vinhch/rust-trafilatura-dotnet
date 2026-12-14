@@ -22,7 +22,7 @@ jobs:
           toolchain: 1.98.1
           # test.sh checks with rustfmt and clippy; the minimal profile carries neither.
           components: rustfmt, clippy
-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
         with:
           tool: cargo-nextest@0.9.148
       # No dotnet-version: the SDK is the one global.json names, here and in every other workflow.
@@ -45,7 +45,7 @@ jobs:
           if-no-files-found: warn
       - name: Publish the test report
         if: ${{ !cancelled() }}
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         with:
           # `java-junit` is the parser for the format, not for a producer: nextest and xunit both write it.
           # The report goes to the job summary, not a check run, so the job needs no checks: write. Past
