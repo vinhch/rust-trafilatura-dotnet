@@ -18,8 +18,7 @@ Phase numbers are ids, not positions: the Order column gives the sequence, and B
 
 | Order | Phase | Status | Done when | Blocked by |
 | --- | --- | --- | --- | --- |
-| 1 | 7. Core trafilatura-rust 0.3.0: pin, MSRV 1.101.0, new rejection and tree-limit mappings, system allocator by default | Not started | Tests and `cargo deny` pass on 0.3.0; no new core error maps to `Unknown`; time and peak memory are recorded before and after the bump, for system allocator against `mimalloc` on Linux and Windows, and for the per-call `Options::build` cost; README and CHANGELOG state what callers see change (`Metadata.Language`, output cap, throughput) | None |
-| 2 | 8. Release 0.4.0: F-21 | Not started | The five-RID rehearsal passes under fat LTO, library sizes per RID are recorded, and the release is published | 7 |
+| 1 | 8. Release 0.4.0: F-21 | Not started | The five-RID rehearsal passes under fat LTO, library sizes per RID are recorded, and the release is published | None |
 
 ### Shipped phases
 
@@ -30,6 +29,7 @@ Phase numbers are ids, not positions: the Order column gives the sequence, and B
 | 3. Cancellation: `rt_cancel_new`, `rt_cancel`, `rt_cancel_free`, the `rt_extract` cancel parameter, `CancellationToken` on every extract method, `OperationCanceledException` | `74c968d..7abf8fb` and the phase-closing commit |
 | 4. Release: CI, `deny.toml`, notices, Dependabot, README, `docs/` (release evidence, research pages), version 0.3.0, five RIDs packed and published | `698cfbf..9e346e5`, tag `v0.3.0` and the phase-closing commit |
 | 5. Hardening: F-14, F-17, F-18; unit-test layout; fat-LTO release profile. F-18 is verified by the manual decoy scenario recorded in its commit, as the repo has no script test harness | `80f1120..9244db5` and the phase-closing commit |
+| 7. Core trafilatura-rust 0.3.0: MSRV 1.101.0, the `OutputTooLarge` kind and new tree limits, system allocator by default; F-1 closed on the measured `Options::build` cost | `4871f53..6f1e87f` and the phase-closing commit |
 
 ## Open items register
 
