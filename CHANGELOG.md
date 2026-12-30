@@ -4,9 +4,20 @@ All notable changes to this package are recorded here, following [Keep a Changel
 
 ## [Unreleased]
 
+### Breaking
+
+- The native core is `trafilatura-rust` 0.3.0 (upstream trafilatura 2.4.0). Extracted text and metadata can differ for the same page: the parser, charset detection and the URL and metadata rules changed, and a page that extracted before can now fail.
+- Building from source needs Rust 1.101.0.
+- `Metadata.Language` is populated with the language the page declares (`de` for `<html lang="de-DE">`), and is empty when it states none. This replaces the 0.3.0 entry saying it is always empty.
+- With `TargetLanguage`, the `HtmlLanguage` check reads the `content-language` and `og:locale` metas, not `<html lang>` as the 0.3.0 entry says.
+- Content text or comments text that would exceed 64 MiB fails with the new error kind `OutputTooLarge`.
+- `OutputTreeTooLong` has two new `limit` values: `recursionDepth` and `xmlDepth`.
+- The native library uses the system allocator instead of mimalloc. On the same core, a pass over 1057 pages took up to 19 percent longer on win-x64 and up to 10 percent longer on linux-x64, and peak process memory on 20 threads fell from 530-535 to 385-390 MiB (win-x64) and from 551-573 to 435-437 MiB (linux-x64); on one thread the memory gain was small or nil. Against core 0.2.0 with mimalloc the same passes were still shorter. Timings are noisy (rounds of one build differ by up to 12 percent); see [the measurements](docs/research/core-0.3.0-measurements.md). Building with `--features mimalloc` keeps mimalloc.
+- The native library grew from 5,014,528 to 6,818,816 bytes on win-x64 and from 5,457,376 to 7,512,984 on linux-x64.
+
 ### Changed
 
-The native library is built with fat LTO and one codegen unit: about 6.7 percent smaller on win-x64, round-trip bench within noise (medians in the commit).
+The native library is built with fat LTO and one codegen unit.
 
 ### Fixed
 

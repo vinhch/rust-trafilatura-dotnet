@@ -62,11 +62,12 @@ static MAX_HEADER_BYTES: OnceLock<usize> = OnceLock::new();
 /// Set once the stderr-silencing panic hook is installed.
 static PANIC_HOOK: OnceLock<()> = OnceLock::new();
 
-/// The process-wide allocator, on by default.
+/// mimalloc as the process-wide allocator, off by default: `--features mimalloc` turns it on.
 ///
-/// The published throughput comes from mimalloc. The core crate declares no allocator, so a cdylib
-/// built from this crate would otherwise fall back to the system allocator. `default-features =
-/// false` drops the feature with the dependency.
+/// The system allocator is the default for its lower peak memory with many threads: over the corpus
+/// on 20 threads, 385-390 MiB against 530-535 on Windows x64 and 435-437 against 551-573 on Linux
+/// x64. The price is time: median passes took up to 19 percent longer than with mimalloc, and on
+/// one thread the memory gain was small or nil.
 #[cfg(feature = "mimalloc")]
 #[global_allocator]
 static GLOBAL_ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;

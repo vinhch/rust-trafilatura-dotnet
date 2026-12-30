@@ -281,6 +281,8 @@ committed consumer with `-p:PublishAot=true` for `win-x64` and `linux-x64` only,
   so a caller cannot catch it. A payload above 64 MiB and a header above 1 MiB are rejected before
   parsing; `MaxTreeSize` bounds the extracted tree, not the input, and is not a denial-of-service
   bound.
+- **Output is capped at 64 MiB.** A call whose content text or comments text would exceed it fails
+  with `OutputTooLarge`.
 - One-shot and synchronous: a call blocks its thread until it returns or throws. There is no async entry point; cancellation is the `CancellationToken` parameter, described under Cancellation.
 - **Extraction needs a 1 MiB stack.** On Windows and Linux it runs on the caller's thread. `dotnet.exe`, an apphost and the thread pool provide that much; on Linux with glibc that holds while the `RLIMIT_STACK` soft limit is at least 1 MiB. A host other than these has to call from a thread with a 1 MiB stack. Hosting under IIS (`w3wp.exe`) is unchecked. On macOS extraction runs on a fixed 1 MiB native worker thread, whatever the caller's stack.
 - **No declared dependencies.** Both assets use the `System.Text.Json` in box with their target

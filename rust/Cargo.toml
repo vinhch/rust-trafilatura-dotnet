@@ -28,12 +28,13 @@ mimalloc = { version = "3.7", optional = true }
 flate2 = "1.1.10"
 
 [features]
-default = ["mimalloc"]
+default = []
 test-hooks = []
 
 [profile.release]
-# Fat LTO with one codegen unit shrinks the native library: 5,308,928 bytes staged on win-x64 with
-# thin LTO, 4,953,600 with this profile.
+# Fat LTO with one codegen unit shrinks the native library: on core 0.2.0 with mimalloc, 5,308,928
+# bytes staged on win-x64 with thin LTO and 4,953,600 with this profile. On core 0.3.0 with the system
+# allocator this profile gives 6,818,816.
 lto = "fat"
 codegen-units = 1
 # The cdylib crosses to .NET through the C ABI by ordinal, so the symbol table carries nothing a
