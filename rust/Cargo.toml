@@ -32,9 +32,8 @@ default = []
 test-hooks = []
 
 [profile.release]
-# Fat LTO with one codegen unit shrinks the native library: on core 0.2.0 with mimalloc, 5,308,928
-# bytes staged on win-x64 with thin LTO and 4,953,600 with this profile. On core 0.3.0 with the system
-# allocator this profile gives 6,818,816.
+# Fat LTO with one codegen unit shrinks the native library. Staged on win-x64 with this profile:
+# 5,014,528 bytes on core 0.2.0 with mimalloc 3.7, 6,818,816 on core 0.3.0 with the system allocator.
 lto = "fat"
 codegen-units = 1
 # The cdylib crosses to .NET through the C ABI by ordinal, so the symbol table carries nothing a

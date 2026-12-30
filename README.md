@@ -122,7 +122,7 @@ result.Metadata!.Sitename      // site name
 result.Metadata!.Categories    // IReadOnlyList<string>, never null
 result.Metadata!.Tags          // IReadOnlyList<string>, never null
 result.Metadata!.License       // content licence
-result.Metadata!.Language      // the page's declared language, empty when it states none
+result.Metadata!.Language      // two-letter code of the declared language; empty if none or no two-letter code
 result.Metadata!.Image         // featured image URL
 result.Metadata!.PageType      // page type, such as "article"
 ```
