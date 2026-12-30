@@ -89,6 +89,7 @@ internal static class Failures
         "InvalidValue" => TrafilaturaErrorKind.InvalidValue,
         "InvalidRequest" => TrafilaturaErrorKind.InvalidRequest,
         "Panic" => TrafilaturaErrorKind.Panic,
+        "OutputTooLarge" => TrafilaturaErrorKind.OutputTooLarge,
         _ => TrafilaturaErrorKind.Unknown,
     };
 }

@@ -36,6 +36,12 @@ public enum TrafilaturaErrorKind
 
     /// <summary>A kind the native library reported and this client version does not recognise, or a response with no readable error object.</summary>
     Unknown,
+
+    /// <summary>
+    /// The output of one extraction would exceed the core's 64 MiB output cap, so the call is rejected
+    /// rather than built. It occurs for the text, Markdown, JSON, CSV and Python outputs.
+    /// </summary>
+    OutputTooLarge,
 }
 
 /// <summary>The failure of one extraction.</summary>

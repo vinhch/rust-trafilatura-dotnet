@@ -215,6 +215,7 @@ fn rejection_kind(rejection: Rejection) -> (&'static str, Option<Value>) {
             Some(json!({ "textChars": text_chars, "commentsChars": comments_chars })),
         ),
         Rejection::TreeTooLarge(limit) => ("OutputTreeTooLong", Some(tree_limit_context(limit))),
+        Rejection::OutputTooLarge => ("OutputTooLarge", None),
         Rejection::InputTooLarge(limit) => ("InputTooLarge", Some(input_limit_context(limit))),
         _ => ("Unknown", None),
     }
@@ -228,6 +229,8 @@ fn tree_limit_context(limit: TreeLimit) -> Value {
             json!({ "limit": "maxTreeSize", "children": children })
         }
         TreeLimit::TableCells => json!({ "limit": "tableCells" }),
+        TreeLimit::RecursionDepth => json!({ "limit": "recursionDepth" }),
+        TreeLimit::XmlDepth => json!({ "limit": "xmlDepth" }),
         _ => json!({ "limit": "unknown" }),
     }
 }

@@ -228,12 +228,23 @@ public sealed class ErrorTests
             "InvalidRequest",
             "Panic",
             "Unknown",
+            "OutputTooLarge",
         ];
 
         // Declaration order is not part of the contract; the members are.
         Assert.Equal(
             contract.Order(StringComparer.Ordinal),
             Enum.GetNames<TrafilaturaErrorKind>().Order(StringComparer.Ordinal));
+    }
+
+    [Fact]
+    public void Every_Kind_Name_Reads_As_Its_Member()
+    {
+        foreach (var kind in Enum.GetValues<TrafilaturaErrorKind>().Where(k => k != TrafilaturaErrorKind.Unknown))
+        {
+            var response = $$$"""{"error":{"kind":"{{{kind}}}","message":"m"}}""";
+            Assert.Equal(kind, Failures.Read(1, response).Kind);
+        }
     }
 
     /// <summary>

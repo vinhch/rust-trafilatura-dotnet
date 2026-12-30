@@ -374,6 +374,21 @@ fn error_kind_covers_every_core_variant() {
             Some(json!({"limit": "tableCells"})),
         ),
         (
+            ExtractError::Rejected(Rejection::TreeTooLarge(TreeLimit::RecursionDepth)),
+            "OutputTreeTooLong",
+            Some(json!({"limit": "recursionDepth"})),
+        ),
+        (
+            ExtractError::Rejected(Rejection::TreeTooLarge(TreeLimit::XmlDepth)),
+            "OutputTreeTooLong",
+            Some(json!({"limit": "xmlDepth"})),
+        ),
+        (
+            ExtractError::Rejected(Rejection::OutputTooLarge),
+            "OutputTooLarge",
+            None,
+        ),
+        (
             ExtractError::Rejected(Rejection::InputTooLarge(InputLimit::MaxInputBytes)),
             "InputTooLarge",
             Some(json!({"limit": "maxInputBytes"})),
