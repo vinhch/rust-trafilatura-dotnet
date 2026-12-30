@@ -138,7 +138,7 @@ Note: a member the request did not name is null; one it named that the page has 
 | `OutputTreeTooLong` | the extracted tree exceeds a limit | `limit`: `maxTreeSize`, `maxNodes`, `tagAttributes`, `tableCells`, `recursionDepth`, `xmlDepth` or `unknown`; `children` as well for `maxTreeSize` |
 | `OutputTooShort` | the extracted text is under the `Config` thresholds | `textChars`, `commentsChars` |
 | `InputTooLarge` | the payload or a document limit is exceeded | `limit`: `maxInputBytes`, `maxFileSize`, `jsonSize` or `unknown` |
-| `OutputTooLarge` | the text, Markdown, JSON, CSV or Python output would exceed 64 MiB | |
+| `OutputTooLarge` | the content text or the comments text would exceed 64 MiB | |
 | `DuplicateBody` | not raised: deduplication is off and no option turns it on | |
 | `BlacklistedUrl` | not raised: no option sets a URL blacklist | |
 | `InvalidValue` | the core rejected a value, such as an image URL it cannot join | |

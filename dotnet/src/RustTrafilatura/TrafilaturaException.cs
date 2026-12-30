@@ -38,8 +38,8 @@ public enum TrafilaturaErrorKind
     Unknown,
 
     /// <summary>
-    /// The output of one extraction would exceed the core's 64 MiB output cap, so the call is rejected
-    /// rather than built. It occurs for the text, Markdown, JSON, CSV and Python outputs.
+    /// The content text or the comments text of one extraction would exceed the core's 64 MiB cap, which
+    /// applies to each separately, so the call is rejected.
     /// </summary>
     OutputTooLarge,
 }
