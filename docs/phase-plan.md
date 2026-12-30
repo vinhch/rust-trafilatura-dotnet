@@ -42,5 +42,5 @@ Work worth doing after the phases it depends on, not scheduled yet.
 | Id | Followup | After |
 | --- | --- | --- |
 | F-3 | `WrongLanguage`: reachable once the crate closes its OI-4 (language detection). | trafilatura-rust OI-4 |
-| F-21 | The fat-LTO profile is measured on win-x64 only. Run a `workflow_dispatch` rehearsal of `.github/workflows/release.yml` to prove the four non-host RID builds and the five-RID pack under it, and record the library size per RID. | Phase 8 |
+| F-21 | The fat-LTO profile is measured on win-x64 and linux-x64 only. Run a `workflow_dispatch` rehearsal of `.github/workflows/release.yml` to prove the four non-host RID builds and the five-RID pack under it, and record the library size per RID. | Phase 8 |
 | F-22 | `rusty_alloc` as the native allocator: the core's benchmarks show it near `mimalloc` speed at far lower memory than `mimalloc`, about 25% above the system allocator. | The binding's bench shows the system allocator is a bottleneck and the crate has matured |
