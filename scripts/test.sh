@@ -12,6 +12,7 @@ usage() {
 Usage: scripts/$script_name
 
 Runs every command the CI test job runs: cargo fmt --check, cargo clippy --locked --all-targets -- -D warnings,
+cargo clippy --locked --features mimalloc --lib -- -D warnings,
 cargo nextest run --locked and a second cargo nextest run --locked --features test-hooks in rust/,
 a cargo test --locked --doc for the doc tests nextest does not run, then dotnet build -c Release and
 one dotnet test -c Release per target framework in dotnet/.
@@ -102,6 +103,10 @@ cargo fmt --check --manifest-path "$manifest" || fail "cargo fmt --check failed 
 echo "$script_name: cargo clippy --locked --all-targets -- -D warnings"
 cargo clippy --locked --manifest-path "$manifest" --all-targets -- -D warnings ||
   fail "cargo clippy failed with exit code $?"
+
+echo "$script_name: cargo clippy --locked --features mimalloc --lib -- -D warnings"
+cargo clippy --locked --manifest-path "$manifest" --features mimalloc --lib -- -D warnings ||
+  fail "cargo clippy --features mimalloc failed with exit code $?"
 
 echo "$script_name: cargo nextest run --locked"
 cargo nextest run --locked --manifest-path "$manifest" --profile "$profile" ||

@@ -24,6 +24,7 @@ function Show-Usage {
 Usage: scripts/$ScriptName
 
 Runs every command the CI test job runs: cargo fmt --check, cargo clippy --locked --all-targets -- -D warnings,
+cargo clippy --locked --features mimalloc --lib -- -D warnings,
 cargo nextest run --locked and a second cargo nextest run --locked --features test-hooks in rust/,
 a cargo test --locked --doc for the doc tests nextest does not run, then dotnet build -c Release and
 one dotnet test -c Release per target framework in dotnet/.
@@ -115,6 +116,10 @@ if ($LASTEXITCODE -ne 0) { Fail "cargo fmt --check failed with exit code $LASTEX
 Write-Host "$ScriptName`: cargo clippy --locked --all-targets -- -D warnings"
 & cargo clippy --locked --manifest-path $Manifest --all-targets -- -D warnings
 if ($LASTEXITCODE -ne 0) { Fail "cargo clippy failed with exit code $LASTEXITCODE" }
+
+Write-Host "$ScriptName`: cargo clippy --locked --features mimalloc --lib -- -D warnings"
+& cargo clippy --locked --manifest-path $Manifest --features mimalloc --lib -- -D warnings
+if ($LASTEXITCODE -ne 0) { Fail "cargo clippy --features mimalloc failed with exit code $LASTEXITCODE" }
 
 Write-Host "$ScriptName`: cargo nextest run --locked"
 & cargo nextest run --locked --manifest-path $Manifest --profile $Profile
