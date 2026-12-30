@@ -68,7 +68,7 @@ RIDs to be staged unless given `--allow-partial`, and refuses a staged library t
 ## CI
 
 Actions are pinned to commit SHAs, and `.github/dependabot.yml` moves them. The Rust version is not an
-action pin: every step of the dtolnay/rust-toolchain action passes it as `toolchain:`, equal to `rust-version` in `rust/Cargo.toml`.
+action pin: `rust-toolchain.toml` at the repo root names it, equal to `rust-version` in `rust/Cargo.toml`, and every Rust job runs `rustup toolchain install`.
 
 | Workflow | Trigger | Runs |
 | --- | --- | --- |
