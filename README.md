@@ -1,6 +1,6 @@
 # RustTrafilatura DotNet ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/vinhch/rust-trafilatura-dotnet/ci.yml?branch=main) [![Nuget](https://img.shields.io/nuget/v/RustTrafilatura?maxAge=3600)](https://www.nuget.org/packages/RustTrafilatura/)
 
-.NET binding for [`trafilatura-rust`](https://crates.io/crates/trafilatura-rust), the crate linked into a native library per RID and called in
+.NET binding for [`trafilatura-rust`](https://github.com/vinhch/trafilatura-rust), the crate linked into a native library per RID and called in
 process over a length-delimited C ABI. Extraction is the crate's; this package supplies the ABI, the
 JSON contract and the managed surface. The payload crosses as a raw byte buffer and the response is
 parsed from the native bytes, with no base64, no UTF-16 copy and no intermediate `string`.
@@ -295,7 +295,7 @@ What changed between releases is in [`CHANGELOG.md`](https://github.com/vinhch/r
 ## Credits
 
 - [adbar/trafilatura](https://github.com/adbar/trafilatura) defines the extraction this package follows.
-- [trafilatura-rust](https://crates.io/crates/trafilatura-rust) is the crate this package binds.
+- [trafilatura-rust](https://github.com/vinhch/trafilatura-rust) is the crate this package binds.
 
 ## License
 

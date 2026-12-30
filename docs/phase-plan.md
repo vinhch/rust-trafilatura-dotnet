@@ -12,15 +12,14 @@ How the plan is kept:
 
 ## Roadmap
 
-Migration to `trafilatura-rust` (design: `.superpowers/specs/2026-11-10-trafilatura-rust-migration-design.md`; source handoff: `.work/trafilatura-rust-migration-handoff.md`). The package id `RustTrafilatura` stays; the release is breaking.
-
 ### Remaining phases
 
 Phase numbers are ids, not positions: the Order column gives the sequence, and Blocked by names phase ids or register ids.
 
 | Order | Phase | Status | Done when | Blocked by |
 | --- | --- | --- | --- | --- |
-| 6 | 6. Performance: F-1, F-9 | Not started | The bench decides each of F-1 and F-9 and the numbers are recorded | None |
+| 1 | 7. Core trafilatura-rust 0.3.0: pin, MSRV 1.101.0, new rejection and tree-limit mappings, system allocator by default, F-1 | Not started | Tests and `cargo deny` pass on 0.3.0; no new core error maps to `Unknown`; time and peak memory are recorded before and after the bump, for system allocator against `mimalloc` on Linux and Windows, and for the per-call `Options::build` cost; README and CHANGELOG state what callers see change (`Metadata.Language`, output cap, `WrongHtmlLang`, throughput) | None |
+| 2 | 8. Release 0.4.0: F-21 | Not started | The five-RID rehearsal passes under fat LTO, library sizes per RID are recorded, and the release is published | 7 |
 
 ### Shipped phases
 
@@ -34,9 +33,7 @@ Phase numbers are ids, not positions: the Order column gives the sequence, and B
 
 ## Open items register
 
-| Id | Item | Needed by |
-| --- | --- | --- |
-| OI-3 | Consumer change in `content-search-connectors` (handoff section 8): thread the engine token through, drop the cap code and hook, re-run the quality sample before `Extraction:Engine` is set to `Trafilatura`. Runs in that repo. | After phase 4 |
+None open.
 
 ## Followups
 
@@ -44,12 +41,7 @@ Work worth doing after the phases it depends on, not scheduled yet.
 
 | Id | Followup | After |
 | --- | --- | --- |
-| F-1 | Cache one `Extractor` per distinct options value if the bench shows the per-call `Options::build` cost matters. | Phase 6 |
-| F-2 | Re-add a batch method as a managed wrapper over `ExtractFromBytes` if a consumer asks; no native batch (the crate's `extract_batch` spawns its own threads). | A consumer asks |
-| F-3 | `Metadata.Language` and `WrongLanguage`: reachable once the crate closes its OI-4 (language detection). | trafilatura-rust OI-4 |
-| F-4 | Comments HTML: the crate records it as its F-80. | trafilatura-rust F-80 |
-| F-7 | `DuplicateBody` is unreachable from `bare_extraction`: duplicate detection needs a `DedupCache` the binding does not pass. | A consumer asks for cross-call dedup |
-| F-9 | On .NET 10 macOS the worker is not needed (1.5 MiB default). A check on the .NET version avoids one thread spawn per call there; measure the cost before adding it. | Phase 6 |
-| F-12 | The stack claims and the `libc.so.6` import cover glibc only; musl is not a packed RID. Revisit when a musl RID is packed. | A musl RID is packed |
-| F-20 | `BlacklistedUrl` is declared but never raised: the wrapper never sets the core's `url_blacklist`. Add an `ExtractionOptions` member for it if a consumer needs it, or drop the kind from the table. | A consumer asks |
-| F-21 | The fat-LTO profile is measured on win-x64 only. Run a `workflow_dispatch` rehearsal of `.github/workflows/release.yml` to prove the four non-host RID builds and the five-RID pack under it, and record the library size per RID. | The next release |
+| F-1 | Cache one `Extractor` per distinct options value if the measured per-call `Options::build` cost matters. The core's README advises reusing one. | Phase 7 |
+| F-3 | `WrongLanguage`: reachable once the crate closes its OI-4 (language detection). | trafilatura-rust OI-4 |
+| F-21 | The fat-LTO profile is measured on win-x64 only. Run a `workflow_dispatch` rehearsal of `.github/workflows/release.yml` to prove the four non-host RID builds and the five-RID pack under it, and record the library size per RID. | Phase 8 |
+| F-22 | `rusty_alloc` as the native allocator: the core's benchmarks show it near `mimalloc` speed at far lower memory. | The binding's bench shows the system allocator is a bottleneck and the crate has matured |
