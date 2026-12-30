@@ -18,7 +18,7 @@ Phase numbers are ids, not positions: the Order column gives the sequence, and B
 
 | Order | Phase | Status | Done when | Blocked by |
 | --- | --- | --- | --- | --- |
-| 1 | 7. Core trafilatura-rust 0.3.0: pin, MSRV 1.101.0, new rejection and tree-limit mappings, system allocator by default, F-1 | Not started | Tests and `cargo deny` pass on 0.3.0; no new core error maps to `Unknown`; time and peak memory are recorded before and after the bump, for system allocator against `mimalloc` on Linux and Windows, and for the per-call `Options::build` cost; README and CHANGELOG state what callers see change (`Metadata.Language`, output cap, `WrongHtmlLang`, throughput) | None |
+| 1 | 7. Core trafilatura-rust 0.3.0: pin, MSRV 1.101.0, new rejection and tree-limit mappings, system allocator by default, F-1 | Not started | Tests and `cargo deny` pass on 0.3.0; no new core error maps to `Unknown`; time and peak memory are recorded before and after the bump, for system allocator against `mimalloc` on Linux and Windows, and for the per-call `Options::build` cost; README and CHANGELOG state what callers see change (`Metadata.Language`, output cap, throughput) | None |
 | 2 | 8. Release 0.4.0: F-21 | Not started | The five-RID rehearsal passes under fat LTO, library sizes per RID are recorded, and the release is published | 7 |
 
 ### Shipped phases
@@ -44,4 +44,4 @@ Work worth doing after the phases it depends on, not scheduled yet.
 | F-1 | Cache one `Extractor` per distinct options value if the measured per-call `Options::build` cost matters. The core's README advises reusing one. | Phase 7 |
 | F-3 | `WrongLanguage`: reachable once the crate closes its OI-4 (language detection). | trafilatura-rust OI-4 |
 | F-21 | The fat-LTO profile is measured on win-x64 only. Run a `workflow_dispatch` rehearsal of `.github/workflows/release.yml` to prove the four non-host RID builds and the five-RID pack under it, and record the library size per RID. | Phase 8 |
-| F-22 | `rusty_alloc` as the native allocator: the core's benchmarks show it near `mimalloc` speed at far lower memory. | The binding's bench shows the system allocator is a bottleneck and the crate has matured |
+| F-22 | `rusty_alloc` as the native allocator: the core's benchmarks show it near `mimalloc` speed at far lower memory than `mimalloc`, about 25% above the system allocator. | The binding's bench shows the system allocator is a bottleneck and the crate has matured |
