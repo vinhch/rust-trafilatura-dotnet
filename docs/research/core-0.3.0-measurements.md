@@ -35,6 +35,7 @@ mimalloc to the system allocator. A dated record (2026-12-30), not a description
 Commands, run from each build's tree (the harness was throwaway and is not in the repository):
 
 ```sh
+sed -i 's/^default = \["mimalloc"\]$/default = []/' rust/Cargo.toml   # build C only, before building
 scripts/build.sh                                   # Windows
 docker run --rm -v <tree>:/src -e CARGO_TARGET_DIR=/tmp/target rust:<version>-bookworm bash /src/scripts/build.sh
 dotnet publish <harness> -c Release                # once per managed package; the staged library is copied beside it
@@ -77,6 +78,11 @@ Change in median pass time, round 1 / round 2. Positive is slower.
 The gate for making the system allocator the default was C no more than 20% slower than B in any
 run. It holds, by 1.2 points in the closest run (Windows, 20 threads).
 
+The pass holds for same-round pairs only. B alone differs between rounds by 7.1% (Windows, 20 threads)
+and 12.0% (Linux, 20 threads), and pairing C with B from the other round reaches +24.0% (Windows,
+20 threads) and +20.3% (Windows, 1 thread), both over the gate. The Linux 20-thread differences between
+C and B are within that noise.
+
 ## Failed pages
 
 A fails six pages: five with `OutputTooShort` and one empty page with `MissingDocument`. B and C fail
@@ -88,7 +94,8 @@ The pages were listed on Windows with 1 thread; on Linux only the counts were re
 `Options::new().with_metadata(true).build()` against one `bare_extraction` of a small page
 (`xinhuanet.com.c_1125597921.html`, 22,201 bytes, the 5th percentile by size of the non-empty pages),
 core 0.3.0, rustc 1.101.0, release with fat LTO and one codegen unit, direct Rust calls without the
-ABI. Median of 7 samples of 2000 iterations each.
+ABI. Median of 7 samples of 2000 iterations each. The timing came from a throwaway Rust program that is
+not in the repository.
 
 | OS | Allocator | Build, ns | Extraction, us | Build / extraction |
 | --- | --- | --- | --- | --- |
