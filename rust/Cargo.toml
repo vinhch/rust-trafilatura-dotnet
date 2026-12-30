@@ -2,7 +2,7 @@
 name = "rust-trafilatura-ffi"
 version = "0.3.0"
 edition = "2021"
-rust-version = "1.98.1"
+rust-version = "1.101.0"
 # This field states the license of this repository's own code, which is MIT. The bundled core crate is
 # `Apache-2.0` only and the package expression is `MIT AND Apache-2.0`; the dependency graph's
 # expressions are the allow-list in deny.toml rather than part of this declaration.
@@ -19,7 +19,7 @@ name = "roundtrip"
 harness = false
 
 [dependencies]
-trafilatura-rust = { version = "=0.2.0", default-features = false, features = ["decompress"] }
+trafilatura-rust = { version = "=0.3.0", default-features = false, features = ["decompress"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 mimalloc = { version = "3.7", optional = true }

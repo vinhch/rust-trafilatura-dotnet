@@ -9,7 +9,7 @@ How to build, test, benchmark and release-check this repository, and what CI run
 | --- | --- | --- |
 | .NET SDK | 10.0.100 | everything under `dotnet/` |
 | .NET 8 runtime | 8.0 | the `net8.0` tests |
-| Rust toolchain | 1.98.1 | everything under `rust/` |
+| Rust toolchain | 1.101.0 | everything under `rust/` |
 | `cargo-nextest` | 0.9.148 | `scripts/test.sh` |
 | `cargo-mutants` | latest | the mutation runs in `.github/workflows/quality.yml` |
 | `cargo-deny` | latest | the supply-chain job in `.github/workflows/quality.yml` |

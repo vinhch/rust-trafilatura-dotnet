@@ -53,7 +53,7 @@ cargo writes a third copy into $Lockfile. Both modes read all three.
 "@
 }
 
-# The `version = ` line cargo reads. Anchored, because `rust-version = "1.98.1"` carries the same
+# The `version = ` line cargo reads. Anchored, because `rust-version = "1.101.0"` carries the same
 # words and is not the crate version.
 function Get-ManifestVersion {
     $match = [regex]::Match([System.IO.File]::ReadAllText($Manifest), '(?m)^version = "(?<version>[^"]*)"$')

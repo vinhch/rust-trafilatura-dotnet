@@ -82,6 +82,14 @@ internal static class Fixtures
         "<meta charset=\"utf-8\"><meta property=\"og:locale\" content=\"de_DE\">",
         StringComparison.Ordinal);
 
+    /// <summary>The article with no `lang` attribute and no language meta.</summary>
+    internal static string NoLanguageHtml { get; } =
+        ArticleHtml.Replace("<html lang=\"en\">", "<html>", StringComparison.Ordinal);
+
+    /// <summary>The article with a regional language tag.</summary>
+    internal static string RegionalLangHtml { get; } =
+        ArticleHtml.Replace("<html lang=\"en\">", "<html lang=\"de-DE\">", StringComparison.Ordinal);
+
     /// <summary>The article with an image whose source the core cannot join to the page URL.</summary>
     internal static string BrokenImageHtml { get; } = ArticleHtml.Replace(
         "<p>The research team published",

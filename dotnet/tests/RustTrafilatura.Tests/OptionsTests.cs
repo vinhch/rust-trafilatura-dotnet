@@ -77,10 +77,28 @@ public sealed class OptionsTests
         Assert.Equal("Ada Lovelace", metadata.Author);
         Assert.Equal("The research team reports its findings.", metadata.Description);
         Assert.Equal("Example Journal", metadata.Sitename);
-        Assert.Equal("", metadata.Language);
+        Assert.Equal("en", metadata.Language);
         Assert.Equal("2026-10-08", metadata.Date);
         Assert.Empty(metadata.Categories);
         Assert.Empty(metadata.Tags);
+    }
+
+    [Fact]
+    public void A_Page_Stating_No_Language_Leaves_Language_Empty()
+    {
+        var result = Extractor.ExtractFromHtml(Fixtures.NoLanguageHtml, new ExtractionOptions { ResponseFields = ["metadata"] }, TestContext.Current.CancellationToken);
+        var metadata = result.Metadata!;
+
+        Assert.Equal("", metadata.Language);
+    }
+
+    [Fact]
+    public void A_Regional_Lang_Tag_Gives_The_Primary_Subtag()
+    {
+        var result = Extractor.ExtractFromHtml(Fixtures.RegionalLangHtml, new ExtractionOptions { ResponseFields = ["metadata"] }, TestContext.Current.CancellationToken);
+        var metadata = result.Metadata!;
+
+        Assert.Equal("de", metadata.Language);
     }
 
     [Fact]

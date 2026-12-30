@@ -46,7 +46,7 @@ fail() {
   exit 1
 }
 
-# The `version = ` line cargo reads. Anchored, because `rust-version = "1.98.1"` carries the same
+# The `version = ` line cargo reads. Anchored, because `rust-version = "1.101.0"` carries the same
 # words and is not the crate version.
 manifest_version() {
   sed -n 's:^version = "\(.*\)"$:\1:p' "$manifest" | head -n 1

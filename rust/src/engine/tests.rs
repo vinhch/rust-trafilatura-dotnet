@@ -237,7 +237,7 @@ fn metadata_keys_follow_the_document() {
     assert_eq!(value["license"], "f-license", "{value}");
     assert_eq!(value["image"], "https://example.org/f-image.jpg", "{value}");
     assert_eq!(value["pageType"], "f-pagetype", "{value}");
-    assert_eq!(value["language"], "", "{value}");
+    assert_eq!(value["language"], "en", "{value}");
 }
 
 #[test]

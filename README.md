@@ -122,7 +122,7 @@ result.Metadata!.Sitename      // site name
 result.Metadata!.Categories    // IReadOnlyList<string>, never null
 result.Metadata!.Tags          // IReadOnlyList<string>, never null
 result.Metadata!.License       // content licence
-result.Metadata!.Language      // always empty until the core reports a language
+result.Metadata!.Language      // the page's declared language, empty when it states none
 result.Metadata!.Image         // featured image URL
 result.Metadata!.PageType      // page type, such as "article"
 ```
@@ -132,8 +132,8 @@ Note: a member the request did not name is null; one it named that the page has 
 | `TrafilaturaException.Kind` | Raised when | Context |
 | --- | --- | --- |
 | `MissingDocument` | the parser found no document, including empty input | |
-| `HtmlLanguage` | the page's own declared language does not match `TargetLanguage` | |
-| `WrongLanguage` | not raised until the core reports a language: only the `<html lang>` check applies | |
+| `HtmlLanguage` | the language the page declares in its `content-language` or `og:locale` meta does not match `TargetLanguage`; `<html lang>` is not read | |
+| `WrongLanguage` | not raised: the core's language detection reports nothing | |
 | `MissingMetadata` | `HasEssentialMetadata` is set and a piece is missing | `missing`: the names of the missing pieces |
 | `OutputTreeTooLong` | the extracted tree exceeds a limit | `limit`: `maxTreeSize`, `maxNodes`, `tagAttributes`, `tableCells` or `unknown`; `children` as well for `maxTreeSize` |
 | `OutputTooShort` | the extracted text is under the `Config` thresholds | `textChars`, `commentsChars` |

@@ -23,6 +23,10 @@ The dependency graph's licence expressions, as this repository's build reads the
     Copyright Adrien Barbaresi and contributors, licensed under the Apache License, Version 2.0.
     The extraction logic, rules, defaults and test expectations derive from that project.
 
+    The HTML parser tables in src/dom/parse/tables.rs derive from libxml2 2.14.6 (https://gitlab.gnome.org/GNOME/libxml2),
+    Copyright (C) 1998-2012 Daniel Veillard and The Libxml2 Contributors, licensed under the MIT License. The header of the
+    generated file carries the license text.
+
 ## Credits
 
 [`trafilatura-rust`](https://github.com/vinhch/trafilatura-rust) is a Rust port of the Python package [`adbar/trafilatura`](https://github.com/adbar/trafilatura), created by Adrien Barbaresi, which defines the extraction this package follows. The port's NOTICE, above, names its author and the upstream copyright.
@@ -31,7 +35,7 @@ None of these credits implies that any of these people or projects endorses this
 
 ## Apache License 2.0
 
-The text below is the `LICENSE` file of `trafilatura-rust` 0.2.0.
+The text below is the `LICENSE` file of `trafilatura-rust` 0.3.0.
 
                                      Apache License
                                Version 2.0, January 2004
